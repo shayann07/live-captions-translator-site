@@ -1,0 +1,88 @@
+/* The home page is a dark room with a film on. The other pages follow the reader's theme. */
+:root { color-scheme: dark; --page: #131211; --raised: #232120; --text: #f3f1ee; --soft: #b3aea8; --line: #ffffff21; --accent: #60cdff; --on-accent: #10202a; --coral: #ff8a5c; --shadow: #000000b0; --caption: 14 13 12; --caption-text: #fff; }
+.top { position: absolute; z-index: 3; inset: 0 0 auto; }
+.top a { text-shadow: 0 1px 12px #0009; }
+
+.screening { height: 260vh; --p: 0; }
+.room { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+/* 0 to .7 of the scroll shrinks the film; the rest leaves time to try the captions. */
+.film { --s: clamp(0, var(--p) / .62, 1); --x: calc(var(--s) * max(5vw, (100vw - 1240px) / 2)); position: absolute; inset: 0; clip-path: inset(calc(var(--s) * 11svh) var(--x) calc(var(--s) * 21svh) round calc(var(--s) * 16px)); }
+.film canvas, .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film canvas { opacity: 0; transition: opacity 600ms linear; }
+.film canvas.ready { opacity: 1; }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0008, #0000 22%, #0000 55%, #0009); opacity: calc(1 - var(--s) * .7); }
+
+.title { position: absolute; z-index: 1; inset: auto 0 clamp(2.5rem, 9svh, 6rem); text-align: center; opacity: calc(1 - var(--p) * 3.6); transform: translateY(calc(var(--p) * -14svh)); }
+.shrunk .title { visibility: hidden; }
+.title .heard { font-size: clamp(1rem, 1.9vw, 1.5rem); min-height: 1.7em; margin-bottom: 1rem; color: #fff; text-shadow: 0 1px 14px #000c; transition: opacity 260ms linear; }
+.away { opacity: 0; }
+.title h1 { font-size: clamp(2.5rem, min(6.6vw, 12svh), 6.75rem); line-height: 1.1; letter-spacing: -.03em; display: grid; justify-items: center; gap: .07em; }
+.title h1 span { padding: .01em .2em .09em; background: rgb(14 13 12 / .6); border-radius: .11em; }
+.title .get { margin-top: 1.75rem; text-shadow: 0 1px 14px #000c; }
+.title .button { text-shadow: none; }
+
+.window { position: absolute; z-index: 1; inset: 11svh max(5vw, (100vw - 1240px) / 2) 21svh; container-type: inline-size; opacity: clamp(0, (var(--p) - .5) * 7, 1); }
+.captions { font-size: calc(clamp(1.25rem, 3.8cqi, 3rem) * var(--size)); }
+.captions .original { transition: opacity var(--normal) var(--out); }
+.panel { position: absolute; z-index: 1; inset: auto max(5vw, (100vw - 1240px) / 2) 0; height: 21svh; display: flex; align-items: center; opacity: clamp(0, (var(--p) - .5) * 7, 1); visibility: hidden; }
+.shrunk .panel { visibility: visible; }
+.panel .controls { width: 100%; margin: 0; }
+.seg, .play { background: var(--raised); }
+
+.act { padding-block: clamp(6rem, 18vh, 12rem) 0; }
+.act h2, .end h2 { font-size: clamp(2.25rem, 5.6vw, 5rem); line-height: 1.04; letter-spacing: -.03em; }
+.act .lead, .end .lead { max-width: 34rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; color: var(--soft); }
+.lit { font: 600 clamp(1.875rem, 4.6vw, 4rem) / 1.22 var(--display); letter-spacing: -.02em; text-wrap: pretty; }
+.lit span { opacity: .2; transition: opacity 240ms linear; }
+.lit span.on { opacity: 1; }
+
+.speech { list-style: none; margin: clamp(2rem, 6vh, 4rem) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.speech li { display: grid; padding-block: clamp(1.25rem, 3.4vh, 2.25rem); border-bottom: 1px solid var(--line); }
+.speech p { font: 600 clamp(1.5rem, 4.3vw, 3.75rem) / 1.2 var(--display); letter-spacing: -.015em; transform-origin: 0 0; }
+.speech .said { font-weight: 400; color: var(--soft); transition: transform 600ms var(--out); }
+.speech .meant { clip-path: inset(-10% 0 -20% 0); transition: clip-path 900ms var(--out) 120ms; }
+.js .speech li:not(.read) .meant { clip-path: inset(-10% 100% -20% 0); }
+.speech .said { transform: translateY(0) scale(.5); margin-bottom: -.35em; }
+.js .speech li:not(.read) .said { transform: translateY(.55em) scale(1); }
+
+.show { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; overflow-x: clip; }
+.show .words { padding-inline: max(1.25rem, (100vw - 1240px) / 2); }
+.show img { width: min(1240px, 92vw); height: auto; border-radius: 12px 0 0 12px; box-shadow: 0 40px 120px var(--shadow), 0 0 0 1px var(--line); margin-left: auto; }
+@media (min-width: 960px) {
+  .show { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+  .show .words { padding-right: 0; }
+  .show img { width: 78vw; max-width: 1320px; margin: 0; }
+  .show.flip { grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
+  .show.flip .words { order: 2; padding-inline: 0 max(1.25rem, (100vw - 1240px) / 2); }
+  .show.flip .frame { display: flex; justify-content: flex-end; }
+  .show.flip img { border-radius: 0 12px 12px 0; flex: none; }
+}
+/* The app windows slide in from the side they hang over, following the scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .show img { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes arrive { from { transform: translateX(var(--from, 12vw)); } }
+    .show.flip { --from: -12vw; }
+  }
+}
+.end { text-align: center; margin-top: clamp(6rem, 18vh, 12rem); padding-block: clamp(8rem, 26vh, 16rem); background: linear-gradient(var(--page), #13121166 35%, #13121166 65%, var(--page)), url(/assets/film.webp) center / cover; }
+.end .lead { color: var(--text); }
+.end + *, footer { margin-top: 0; }
+.end h2 { max-width: 14ch; margin-inline: auto; }
+.end .lead { margin-inline: auto; padding-inline: 1.25rem; }
+.split h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); }
+@media (max-width: 720px) {
+  .screening { height: 230vh; }
+  .film { clip-path: inset(calc(var(--s) * 9svh) calc(var(--s) * 1rem) calc(var(--s) * 42svh) round calc(var(--s) * 16px)); }
+  .window { inset: 9svh 1rem 42svh; }
+  .panel { inset-inline: 1rem; height: 42svh; align-items: flex-start; padding-top: 1.25rem; }
+  .controls { gap: .75rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screening { height: auto; }
+  .room { position: relative; height: 200svh; }
+  .film { --s: 0; bottom: 100svh; }
+  .title, .shrunk .title { opacity: 1; transform: none; visibility: visible; bottom: calc(100svh + 4rem); }
+  .window { opacity: 1; inset: calc(100svh + 11svh) 5vw 21svh; background: url(/assets/film.webp) center / cover; border-radius: 16px; overflow: hidden; }
+  .panel { opacity: 1; visibility: visible; }
+}
