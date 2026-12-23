@@ -57,13 +57,15 @@ async function talk() {
     const [lang, spoken, english] = LINES[i];
     before.textContent = i % 2 ? LINES[i - 1][2] : "";
     now.textContent = "";
-    original.classList.add("away");
     original.lang = lang;
-    original.textContent = spoken;
-    for (const word of words(english)) { now.textContent += (now.textContent ? " " : "") + word; await wait(120); }
-    await wait(300);
-    original.classList.remove("away");
-    await wait(2300);
+    // As in the app, both lines grow together and neither is ever empty.
+    const said = words(english);
+    for (let n = 1; n <= said.length; n++) {
+      now.textContent = said.slice(0, n).join(" ");
+      original.textContent = spoken.slice(0, Math.ceil(spoken.length * n / said.length));
+      await wait(120);
+    }
+    await wait(2600);
   }
 }
 talk();

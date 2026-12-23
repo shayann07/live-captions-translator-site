@@ -23,7 +23,6 @@
 
 .window { position: absolute; z-index: 1; inset: 11svh max(5vw, (100vw - 1240px) / 2) 21svh; container-type: inline-size; opacity: clamp(0, (var(--p) - .5) * 7, 1); }
 .captions { font-size: calc(clamp(1.125rem, 2.9cqi, 2.25rem) * var(--size)); }
-.captions .original { transition: opacity var(--normal) var(--out); }
 .panel { position: absolute; z-index: 1; inset: auto max(5vw, (100vw - 1240px) / 2) 0; height: 21svh; display: flex; align-items: center; opacity: clamp(0, (var(--p) - .5) * 7, 1); visibility: hidden; }
 .shrunk .panel { visibility: visible; }
 .panel .controls { width: 100%; margin: 0; }
