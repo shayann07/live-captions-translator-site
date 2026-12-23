@@ -61,7 +61,9 @@ async function talk() {
     // As in the app, both lines grow together and neither is ever empty.
     const said = words(english);
     for (let n = 1; n <= said.length; n++) {
-      now.textContent = said.slice(0, n).join(" ");
+      const word = document.createElement("span");
+      word.textContent = said[n - 1];
+      now.append(n > 1 ? " " : "", word);
       original.textContent = spoken.slice(0, Math.ceil(spoken.length * n / said.length));
       await wait(120);
     }
